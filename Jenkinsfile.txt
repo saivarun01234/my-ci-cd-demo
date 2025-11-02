@@ -1,0 +1,46 @@
+// Jenkinsfile
+// Pipeline for Node.js CI/CD project
+
+pipeline {
+    agent any   // Runs on any available Jenkins agent
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo '🔹 Cloning the repository...'
+                checkout scm
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                echo '🔹 Installing dependencies...'
+                sh 'npm install'
+            }
+        }
+
+        stage('Run Tests') {
+            steps {
+                echo '🔹 Running automated tests...'
+                sh 'npm test'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo '🔹 Running the main application...'
+                sh 'npm start'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo '✅ Build and tests passed successfully!'
+        }
+        failure {
+            echo '❌ Build or tests failed!'
+        }
+    }
+}
